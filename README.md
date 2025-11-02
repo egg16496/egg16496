@@ -9,23 +9,7 @@
 
 [![egg16496's github stats](https://github-readme-stats.vercel.app/api/top-langs/?username=egg16496&show_icons=true&hide_border=true&title_color=004386&icon_color=004386&layout=compact)](https://github.com/egg16496)
 
-### 사용 가능 언어 및 툴
 
-* 자바
-* 코틀린
-* 자바 스크립트
-* HTML
-* php
-* 파이썬
-* C
-* C++
-* C#
-* CSS
-* vscode
-* android studio
-* intelliJ
-* unity
-* 파이참
 
 ### qwerty
 
