@@ -1,5 +1,5 @@
 // 헤더 아래에서 타이핑되듯 번갈아 나오는 문구. 마지막 줄은 계절에 따라 바뀐다.
-// 새 글자를 쓰면 glyphs.py 로 glyphs.json 을 다시 만든다.
+// 새 글자를 쓰면 build-showcase.sh 로 글자 도형을 다시 만든다.
 
 import { n, outline } from "./scene.mjs";
 

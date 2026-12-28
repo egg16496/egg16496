@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 726" width="1000" height="726" role="img" aria-labelledby="t">
-  <title id="t">FenceDash. 필요할 때만 불러내는 바탕화면 정리 상자.</title>
+  <title id="t">FenceDash. 필요할 때만 불러내는 바탕화면 정리 상자. 프로그램, 폴더, 파일, 웹사이트.</title>
   <style>
     svg { --surface: #fbfaf4; --line: #d8e2d6; --text: #43524b; --muted: #66756d; --accent: #2f5d50; --title: #2f5d50; --raised: #ffffff; --hill: #edf1e4; --hill2: #e2ead9; --dot: #c3d1c3; --p0: #f2a0b2; --p1: #f7d078; --p2: #b9a0dc; --p3: #8c9fe6; }
     .o { transform-box: fill-box; transform-origin: center; }

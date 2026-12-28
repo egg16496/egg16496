@@ -1,17 +1,17 @@
-// 프로필 소개 장면(assets/show-*.svg)과 구역을 잇는 새싹(assets/stem-*.svg)를 만든다.
-// 사용: node .github/scripts/showcase.mjs
-// 장면마다 내용 하나와 디자인 원칙 하나를 함께 보여 준다. 짧게 움직이고 오래 쉰다.
-// 움직임을 줄인 환경에서는 다 펼쳐진 모습으로 멈춘다.
-// 프로젝트 설명은 포트폴리오 저장소 content/projects 에 있는 내용만 쓴다.
+// 소개 구역의 그림. 프로젝트 장면 틀 세 가지(spring, morph, spread), 디자인 원칙, 구역을 잇는 새싹이다.
+// 프로젝트 내용은 여기가 아니라 저장소 맨 위의 projects.json 에서 고친다.
+// 짧게 움직이고 오래 쉬며, 움직임을 줄인 환경에서는 다 펼쳐진 모습으로 멈춘다.
 
-import { mkdirSync, writeFileSync } from "node:fs";
 import { EASE, SPRING, measure, svg, text } from "./sans.mjs";
 import { outline } from "./scene.mjs";
 
 const W = 1000;
 const muted = { fill: "var(--muted)" };
 const bold = { weight: "bold" };
-const jua = (value, y, size) => `<g fill="var(--title)">${outline(value, 500, y, size).svg}</g>`;
+// 글이 길면 자리에 맞게 줄인다.
+const fit = (size, width, max) => (width > max ? Math.floor((size * max) / width) : size);
+const label = (value, x, y, size, max, options) => text(value, x, y, fit(size, measure(value, size), max), options);
+const jua = (value, y, size) => `<g fill="var(--title)">${outline(value, 500, y, fit(size, outline(value, 500, y, size).width, 880)).svg}</g>`;
 
 // 헤더와 같은 곡률의 카드. 아래쪽 언덕이 헤더와 정원의 풍경을 이어받는다.
 const panel = (H) => `<clipPath id="frame"><rect width="${W}" height="${H}" rx="20"/></clipPath><g clip-path="url(#frame)"><rect width="${W}" height="${H}" fill="var(--surface)"/>
@@ -25,10 +25,11 @@ function principle(name, line, y) {
   return text(name, left, y, 30, { weight: "bold", align: "start", fill: "var(--accent)" })
     + text(line, left + measure(name, 30, "bold") + gap, y, 30, { align: "start", fill: "var(--muted)" });
 }
-const heading = (name, line) => `${jua(name, 112, 68)}${text(line, 500, 172, 35, muted)}`;
+const heading = (name, line) => `${jua(name, 112, 68)}${label(line, 500, 172, 35, 880, muted)}`;
+const titleOf = ({ name, line, items }) => `${name}. ${line}. ${items.join(", ")}.`;
 
 // 구역 사이의 새싹. 씨앗에서 줄기와 잎이 자라며 다음 구역의 제목을 연다.
-function stem(mode, title, line, petal) {
+export function stem(mode, title, line, petal) {
   const H = line ? 270 : 214;
   return svg({
     W, H, mode, title: [title, line].filter(Boolean).join(" "),
@@ -45,16 +46,24 @@ function stem(mode, title, line, petal) {
   });
 }
 
-function fencedash(mode) {
+// 상자가 튀어나왔다가 물러난다. items: 상자 이름 1~4개.
+function spring(project, mode) {
   const H = 726;
-  const boxes = [["프로그램", 206, 262, 5], ["폴더", 506, 262, 3], ["파일", 206, 402, 4], ["웹사이트", 506, 402, 5]];
-  const box = ([name, x, y, count], i) => `<g class="o pop" style="animation-delay:${i * 0.07}s">
+  const { items } = project;
+  const icons = [5, 3, 4, 5];
+  const rows = Math.ceil(items.length / 2);
+  const box = (name, i) => {
+    const alone = i === items.length - 1 && i % 2 === 0;
+    const x = alone ? 356 : 206 + (i % 2) * 300;
+    const y = (rows === 1 ? 332 : 262) + Math.floor(i / 2) * 140;
+    return `<g class="o pop" style="animation-delay:${i * 0.07}s">
     <rect x="${x}" y="${y}" width="288" height="126" rx="18" fill="var(--surface)"/>
-    ${text(name, x + 22, y + 40, 25, { align: "start" })}
-    ${Array.from({ length: count }, (_, k) => `<rect x="${x + 22 + k * 50}" y="${y + 64}" width="38" height="38" rx="10" fill="${k === 0 ? `var(--p${i})` : "var(--dot)"}"/>`).join("")}
+    ${label(name, x + 22, y + 40, 25, 244, { align: "start" })}
+    ${Array.from({ length: icons[i] }, (_, k) => `<rect x="${x + 22 + k * 50}" y="${y + 64}" width="38" height="38" rx="10" fill="${k === 0 ? `var(--p${i})` : "var(--dot)"}"/>`).join("")}
   </g>`;
+  };
   return svg({
-    W, H, mode, title: "FenceDash. 필요할 때만 불러내는 바탕화면 정리 상자.",
+    W, H, mode, title: titleOf(project),
     css: `.pop { animation: pop 10s infinite backwards; }
     .key { animation: key 10s infinite; }
     @keyframes pop {
@@ -64,21 +73,23 @@ function fencedash(mode) {
     }
     @keyframes key { 0%, 5%, 11%, 69%, 75%, 100% { transform: none; } 8%, 72% { transform: translateY(5px) scale(.94); } }`,
     body: `${panel(H)}
-  ${heading("FenceDash", "필요할 때만 불러내는 바탕화면 정리 상자")}
+  ${heading(project.name, project.line)}
   <rect x="180" y="226" width="640" height="332" rx="30" fill="var(--raised)"/>
-  ${boxes.map(box).join("\n  ")}
+  ${items.map(box).join("\n  ")}
   <g class="o key"><rect x="452" y="584" width="44" height="40" rx="11" fill="var(--raised)" stroke="var(--line)" stroke-width="2"/><rect x="504" y="584" width="44" height="40" rx="11" fill="var(--raised)" stroke="var(--line)" stroke-width="2"/><path d="M468 610l6-10 6 10M520 604h12" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
   ${principle("스프링", "부르면 튀어나오고, 끝나면 조용히 물러납니다", 682)}`,
   });
 }
 
-function helper(mode) {
+// 작은 버튼이 창으로 커진다. items: 막대로 보여 줄 값, 순서로 보여 줄 값의 이름 2개.
+function morph(project, mode) {
+  const [amount, order] = project.items;
   const H = 706;
   const open = "x: 530px; y: 262px; width: 262px; height: 250px; rx: 28px;";
   const shut = "x: 720px; y: 440px; width: 72px; height: 72px; rx: 36px;";
   const bar = (y, w, delay) => `<rect x="556" y="${y}" width="210" height="14" rx="7" fill="var(--line)"/><rect class="bar" style="animation-delay:${delay}s" x="556" y="${y}" width="${w}" height="14" rx="7" fill="var(--accent)"/>`;
   return svg({
-    W, H, mode, title: "포켓몬 챔피언스 도우미. 게임 화면 위 작은 창이 데미지와 순서를 계산해 주는 안드로이드 앱.",
+    W, H, mode, title: titleOf(project),
     css: `.win { ${open} animation: win 10s infinite; }
     .in { animation: in 10s infinite; }
     .dot { opacity: 0; animation: dot 10s infinite; }
@@ -88,7 +99,7 @@ function helper(mode) {
     @keyframes dot { 0%, 10% { opacity: 1; } 12%, 79% { opacity: 0; } 82%, 100% { opacity: 1; } }
     @keyframes bar { 0%, 17% { transform: scaleX(0); animation-timing-function: ${EASE}; } 26%, 100% { transform: none; } }`,
     body: `${panel(H)}
-  ${heading("포켓몬 챔피언스 도우미", "게임 위 작은 창이 데미지와 순서를 계산합니다")}
+  ${heading(project.name, project.line)}
   <rect x="180" y="226" width="640" height="366" rx="36" fill="${mode === "dark" ? "var(--dot)" : "var(--text)"}"/>
   <rect x="194" y="240" width="612" height="338" rx="24" fill="var(--raised)"/>
   <ellipse cx="330" cy="520" rx="96" ry="16" fill="var(--surface)"/><circle cx="330" cy="462" r="52" fill="var(--p0)"/>
@@ -96,14 +107,17 @@ function helper(mode) {
   <rect x="228" y="272" width="130" height="12" rx="6" fill="var(--dot)"/><rect x="228" y="272" width="84" height="12" rx="6" fill="var(--muted)"/>
   <rect class="win" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
   <g class="dot"><path d="M744 468h24M744 484h24" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/></g>
-  <g class="in">${text("데미지", 556, 312, 26, { align: "start" })}${bar(332, 150, 0)}${bar(358, 92, 0.12)}
-  ${text("순서", 556, 422, 26, { align: "start" })}
+  <g class="in">${label(amount, 556, 312, 26, 210, { align: "start" })}${bar(332, 150, 0)}${bar(358, 92, 0.12)}
+  ${label(order, 556, 422, 26, 210, { align: "start" })}
   <circle cx="576" cy="460" r="20" fill="var(--accent)"/>${text("1", 576, 469, 25, { ...bold, fill: "var(--surface)" })}<circle cx="628" cy="460" r="20" fill="var(--line)"/>${text("2", 628, 469, 25, bold)}</g>
   ${principle("모핑", "작은 버튼이 그 자리에서 창으로 이어집니다", 658)}`,
   });
 }
 
-function chagok(mode) {
+// 쌓인 카드가 순서대로 펼쳐진다. items: 카드 이름 2~4개.
+function spread(project, mode) {
+  const { items } = project;
+  const middle = (items.length - 1) / 2;
   const H = 596;
   const art = [
     `<path d="M34 40h92M34 64h92M34 88h58" stroke="var(--dot)" stroke-width="10" stroke-linecap="round"/>`,
@@ -111,25 +125,24 @@ function chagok(mode) {
     `<rect x="44" y="30" width="72" height="72" rx="20" fill="none" stroke="var(--dot)" stroke-width="10"/><path d="M66 52l28 28M94 52L66 80" stroke="var(--p0)" stroke-width="9" stroke-linecap="round"/>`,
     `<path d="M80 36L44 92M80 36l36 56M44 92h72" stroke="var(--dot)" stroke-width="8"/><circle cx="80" cy="38" r="15" fill="var(--p1)"/><circle cx="44" cy="92" r="13" fill="var(--p2)"/><circle cx="116" cy="92" r="13" fill="var(--p3)"/>`,
   ];
-  const names = ["학습 자료", "진도", "틀린 문제", "개념 정리"];
-  const cards = names.map((name, i) => {
-    const x = 126 + i * 196;
-    return `<g class="card c${i}"><rect x="${x}" y="250" width="160" height="226" rx="26" fill="var(--raised)" stroke="var(--line)" stroke-width="1.5"/><g transform="translate(${x} 272)">${art[i]}</g>${text(name, x + 80, 440, 29)}</g>`;
+  const cards = items.map((name, i) => {
+    const x = 420 + (i - middle) * 196;
+    return `<g class="card c${i}"><rect x="${x}" y="250" width="160" height="226" rx="26" fill="var(--raised)" stroke="var(--line)" stroke-width="1.5"/><g transform="translate(${x} 272)">${art[i]}</g>${label(name, x + 80, 440, 29, 140)}</g>`;
   });
-  const stack = names.map((_, i) => `
+  const stack = items.map((_, i) => `
     .c${i} { animation: c${i} 10s infinite backwards; }
-    @keyframes c${i} { 0%, 9% { transform: translate(${(1.5 - i) * 196}px, ${(1.5 - i) * 13}px); animation-timing-function: ${SPRING}; } 18%, 78% { transform: none; animation-timing-function: ${EASE}; } 84%, 100% { transform: translate(${(1.5 - i) * 196}px, ${(1.5 - i) * 13}px); } }`);
+    @keyframes c${i} { 0%, 9% { transform: translate(${(middle - i) * 196}px, ${(middle - i) * 13}px); animation-timing-function: ${SPRING}; } 18%, 78% { transform: none; animation-timing-function: ${EASE}; } 84%, 100% { transform: translate(${(middle - i) * 196}px, ${(middle - i) * 13}px); } }`);
   return svg({
-    W, H, mode, title: "차곡. 공부하면서 쌓인 것들을 모아 두는 개인 학습 노트. 학습 자료, 진도, 틀린 문제, 개념 정리.",
+    W, H, mode, title: titleOf(project),
     css: stack.join(""),
     body: `${panel(H)}
-  ${heading("차곡", "공부하면서 쌓인 것들을 모아 두는 학습 노트")}
+  ${heading(project.name, project.line)}
   ${cards.reverse().join("\n  ")}
   ${principle("배열", "펼쳐져도 쌓인 순서는 그대로입니다", 548)}`,
   });
 }
 
-function principles(mode) {
+export function principles(mode) {
   const H = 780;
   const tile = (x, y, line, art) => `<g transform="translate(${x} ${y})"><rect width="424" height="330" rx="28" fill="var(--raised)"/>${art}${text(line, 212, 284, 35, bold)}</g>`;
   const arc = (inset, r) => `<rect x="${112 + inset}" y="${50 + inset}" width="${200 - inset * 2}" height="${150 - inset * 2}" rx="${r}" fill="none"`;
@@ -160,17 +173,9 @@ function principles(mode) {
   });
 }
 
-const scenes = {
-  "stem-made": (mode) => stem(mode, "불편하면, 만듭니다.", "이 정원에서 자란 도구 세 가지", "p0"),
-  "show-fencedash": fencedash,
-  "show-helper": helper,
-  "show-chagok": chagok,
-  "stem-care": (mode) => stem(mode, "이렇게 가꿉니다.", "도구를 만들 때 지키는 네 가지", "p1"),
-  "show-principles": principles,
-  "stem-tools": (mode) => stem(mode, "손에 익은 연장들", "", "p2"),
+// 장면 이름, 그리는 함수, items 개수의 범위.
+export const scenes = {
+  spring: { render: spring, min: 1, max: 4 },
+  morph: { render: morph, min: 2, max: 2 },
+  spread: { render: spread, min: 2, max: 4 },
 };
-const dir = new URL("../../assets/", import.meta.url);
-mkdirSync(dir, { recursive: true });
-for (const [name, render] of Object.entries(scenes)) {
-  for (const mode of ["light", "dark"]) writeFileSync(new URL(`${name}-${mode}.svg`, dir), render(mode));
-}

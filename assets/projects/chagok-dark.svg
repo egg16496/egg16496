@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 596" width="1000" height="596" role="img" aria-labelledby="t">
-  <title id="t">차곡. 공부하면서 쌓인 것들을 모아 두는 개인 학습 노트. 학습 자료, 진도, 틀린 문제, 개념 정리.</title>
+  <title id="t">차곡. 공부하면서 쌓인 것들을 모아 두는 학습 노트. 학습 자료, 진도, 틀린 문제, 개념 정리.</title>
   <style>
-    svg { --surface: #fbfaf4; --line: #d8e2d6; --text: #43524b; --muted: #66756d; --accent: #2f5d50; --title: #2f5d50; --raised: #ffffff; --hill: #edf1e4; --hill2: #e2ead9; --dot: #c3d1c3; --p0: #f2a0b2; --p1: #f7d078; --p2: #b9a0dc; --p3: #8c9fe6; }
+    svg { --surface: #14211f; --line: #2b413b; --text: #d5e0d8; --muted: #9aaba2; --accent: #8fc7a8; --title: #e8f1e6; --raised: #28403a; --hill: #192a26; --hill2: #1e322d; --dot: #48635a; --p0: #e596a8; --p1: #e8c46f; --p2: #ab97d2; --p3: #8494d6; }
     .o { transform-box: fill-box; transform-origin: center; }
     
     .c0 { animation: c0 10s infinite backwards; }

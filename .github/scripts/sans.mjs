@@ -26,7 +26,7 @@ export function measure(text, size, weight = "medium") {
 
 function glyph(ch, weight) {
   const g = glyphs[weight][ch];
-  if (!g) throw new Error(`glyphs-sans.json(${weight})에 '${ch}' 글자가 없습니다. glyphs.py 를 다시 실행하세요.`);
+  if (!g) throw new Error(`glyphs-sans.json(${weight})에 '${ch}' 글자가 없습니다. build-showcase.sh 를 실행하세요.`);
   return g;
 }
 
@@ -46,7 +46,7 @@ export function text(value, x, y, size, { weight = "medium", align = "middle", f
 }
 
 export const svg = ({ W, H, mode, title, css = "", body }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t">
-  <title id="t">${title}</title>
+  <title id="t">${title.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</title>
   <style>
     svg { ${Object.entries(tokens[mode]).map(([k, v]) => `--${k}: ${v};`).join(" ")} }
     .o { transform-box: fill-box; transform-origin: center; }

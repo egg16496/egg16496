@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 706" width="1000" height="706" role="img" aria-labelledby="t">
-  <title id="t">포켓몬 챔피언스 도우미. 게임 화면 위 작은 창이 데미지와 순서를 계산해 주는 안드로이드 앱.</title>
+  <title id="t">포켓몬 챔피언스 도우미. 게임 위 작은 창이 데미지와 순서를 계산합니다. 데미지, 순서.</title>
   <style>
     svg { --surface: #fbfaf4; --line: #d8e2d6; --text: #43524b; --muted: #66756d; --accent: #2f5d50; --title: #2f5d50; --raised: #ffffff; --hill: #edf1e4; --hill2: #e2ead9; --dot: #c3d1c3; --p0: #f2a0b2; --p1: #f7d078; --p2: #b9a0dc; --p3: #8c9fe6; }
     .o { transform-box: fill-box; transform-origin: center; }

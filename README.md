@@ -27,18 +27,20 @@
   <sub>기여한 날마다 꽃이 한 송이씩 핍니다.</sub>
 </p>
 
+<!-- projects:start (projects.json 에서 자동으로 만듭니다) -->
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stem-made-dark.svg" />
-    <img width="100%" alt="불편하면, 만듭니다. 이 정원에서 자란 도구 세 가지" src="assets/stem-made-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sections/made-dark.svg" />
+    <img width="100%" alt="불편하면, 만듭니다. 이 정원에서 자란 도구 세 가지" src="assets/sections/made-light.svg" />
   </picture>
 </p>
 
 <p align="center">
   <a href="https://supplynaksoo.eegg16496.workers.dev/supply/products/p016">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/show-fencedash-dark.svg" />
-      <img width="100%" alt="FenceDash. 필요할 때만 불러내는 바탕화면 정리 상자" src="assets/show-fencedash-light.svg" />
+      <source media="(prefers-color-scheme: dark)" srcset="assets/projects/fencedash-dark.svg" />
+      <img width="100%" alt="FenceDash. 필요할 때만 불러내는 바탕화면 정리 상자" src="assets/projects/fencedash-light.svg" />
     </picture>
   </a>
   <br />
@@ -48,8 +50,8 @@
 <p align="center">
   <a href="https://supplynaksoo.eegg16496.workers.dev/supply/products/p035">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/show-helper-dark.svg" />
-      <img width="100%" alt="포켓몬 챔피언스 도우미. 게임 위 작은 창이 데미지와 순서를 계산하는 안드로이드 앱" src="assets/show-helper-light.svg" />
+      <source media="(prefers-color-scheme: dark)" srcset="assets/projects/pokemon-champions-helper-dark.svg" />
+      <img width="100%" alt="포켓몬 챔피언스 도우미. 게임 위 작은 창이 데미지와 순서를 계산합니다" src="assets/projects/pokemon-champions-helper-light.svg" />
     </picture>
   </a>
   <br />
@@ -59,39 +61,41 @@
 <p align="center">
   <a href="https://supplynaksoo.eegg16496.workers.dev/supply/products/p014">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/show-chagok-dark.svg" />
-      <img width="100%" alt="차곡. 공부하면서 쌓인 것들을 모아 두는 학습 노트" src="assets/show-chagok-light.svg" />
+      <source media="(prefers-color-scheme: dark)" srcset="assets/projects/chagok-dark.svg" />
+      <img width="100%" alt="차곡. 공부하면서 쌓인 것들을 모아 두는 학습 노트" src="assets/projects/chagok-light.svg" />
     </picture>
   </a>
   <br />
   <sub>Windows 11 · TypeScript, Preact, WPF, Firebase<br /><a href="https://supplynaksoo.eegg16496.workers.dev/supply/products/p014">다운로드</a></sub>
 </p>
 
+<!-- projects:end -->
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stem-care-dark.svg" />
-    <img width="100%" alt="이렇게 가꿉니다. 도구를 만들 때 지키는 네 가지" src="assets/stem-care-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sections/care-dark.svg" />
+    <img width="100%" alt="이렇게 가꿉니다. 도구를 만들 때 지키는 네 가지" src="assets/sections/care-light.svg" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/show-principles-dark.svg" />
-    <img width="100%" alt="실용성은 우선하고, 형태는 정교하게, 움직임은 자연스럽게, 표현은 절제한다" src="assets/show-principles-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/principles-dark.svg" />
+    <img width="100%" alt="실용성은 우선하고, 형태는 정교하게, 움직임은 자연스럽게, 표현은 절제한다" src="assets/cards/principles-light.svg" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stem-tools-dark.svg" />
-    <img width="100%" alt="손에 익은 연장들" src="assets/stem-tools-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sections/tools-dark.svg" />
+    <img width="100%" alt="손에 익은 연장들" src="assets/sections/tools-light.svg" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/tech-dark.svg" />
-    <img alt="C#, .NET, TypeScript, JavaScript, Python, Kotlin, Android, Preact, Firebase, Cloudflare" src="assets/tech-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/tech-dark.svg" />
+    <img alt="C#, .NET, TypeScript, JavaScript, Python, Kotlin, Android, Preact, Firebase, Cloudflare" src="assets/cards/tech-light.svg" />
   </picture>
 </p>
 
