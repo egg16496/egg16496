@@ -1,7 +1,36 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/show-hero-dark.svg" />
-    <img width="100%" alt="불편하면, 만듭니다. 필요한 도구를 직접 만들어 쓰고, 그중 일부를 공개하고 있습니다." src="assets/show-hero-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/egg16496/egg16496/output/header-dark.svg" />
+    <img width="100%" alt="안녕, 세상" src="https://raw.githubusercontent.com/egg16496/egg16496/output/header-light.svg" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/egg16496/egg16496/output/phrase-dark.svg" />
+    <img width="100%" alt="반갑습니다. 그대의 코드는 그대의 지식보다 더 많은 지혜를 품고 있다." src="https://raw.githubusercontent.com/egg16496/egg16496/output/phrase-light.svg" />
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://portfolio-six-alpha-50.vercel.app"><img alt="포트폴리오" src="https://img.shields.io/badge/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4-%EC%9E%91%EC%97%85%EB%AC%BC%20%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0-2f5d50?style=for-the-badge" /></a>
+  <br />
+  <a href="https://supplynaksoo.eegg16496.workers.dev/supply"><img alt="낙수효과 배급소" src="https://img.shields.io/badge/%EB%82%99%EC%88%98%ED%9A%A8%EA%B3%BC%20%EB%B0%B0%EA%B8%89%EC%86%8C-%EB%B0%B0%EA%B8%89%ED%92%88%20%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0-2f5d50?style=for-the-badge" /></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/egg16496/egg16496/output/garden-dark.svg" />
+    <img width="100%" alt="기여 정원" src="https://raw.githubusercontent.com/egg16496/egg16496/output/garden-light.svg" />
+  </picture>
+  <br />
+  <sub>기여한 날마다 꽃이 한 송이씩 핍니다.</sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stem-made-dark.svg" />
+    <img width="100%" alt="불편하면, 만듭니다. 이 정원에서 자란 도구 세 가지" src="assets/stem-made-light.svg" />
   </picture>
 </p>
 
@@ -40,8 +69,22 @@
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stem-care-dark.svg" />
+    <img width="100%" alt="이렇게 가꿉니다. 도구를 만들 때 지키는 네 가지" src="assets/stem-care-light.svg" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/show-principles-dark.svg" />
     <img width="100%" alt="실용성은 우선하고, 형태는 정교하게, 움직임은 자연스럽게, 표현은 절제한다" src="assets/show-principles-light.svg" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stem-tools-dark.svg" />
+    <img width="100%" alt="손에 익은 연장들" src="assets/stem-tools-light.svg" />
   </picture>
 </p>
 
@@ -54,28 +97,17 @@
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200&bg_color=14211f&border_color=2b413b&title_color=8fc7a8&icon_color=8fc7a8&text_color=d5e0d8" />
+    <img height="170" alt="GitHub Stats" src="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200&bg_color=fbfaf4&border_color=d8e2d6&title_color=2f5d50&icon_color=2f5d50&text_color=43524b" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200&bg_color=14211f&border_color=2b413b&title_color=8fc7a8&icon_color=8fc7a8&text_color=d5e0d8" />
+    <img height="170" alt="Top Langs" src="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200&bg_color=fbfaf4&border_color=d8e2d6&title_color=2f5d50&icon_color=2f5d50&text_color=43524b" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/egg16496/egg16496/output/streak-dark.svg" />
-    <img width="100%" alt="연속 기여" src="https://raw.githubusercontent.com/egg16496/egg16496/output/streak.svg" />
+    <img height="170" alt="GitHub Streak" src="https://raw.githubusercontent.com/egg16496/egg16496/output/streak.svg" />
   </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/egg16496/egg16496/output/garden-dark.svg" />
-    <img width="100%" alt="기여 정원" src="https://raw.githubusercontent.com/egg16496/egg16496/output/garden-light.svg" />
-  </picture>
-  <br />
-  <sub>기여한 날마다 꽃이 한 송이씩 핍니다.</sub>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200&bg_color=161618&border_color=161618&title_color=f5f5f7&icon_color=4da3ff&text_color=98989d&ring_color=4da3ff" />
-    <img height="170" alt="GitHub Stats" src="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200&bg_color=f5f5f7&border_color=f5f5f7&title_color=1d1d1f&icon_color=0066cc&text_color=6e6e73&ring_color=0066cc" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200&bg_color=161618&border_color=161618&title_color=f5f5f7&icon_color=4da3ff&text_color=98989d&ring_color=4da3ff" />
-    <img height="170" alt="Top Langs" src="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200&bg_color=f5f5f7&border_color=f5f5f7&title_color=1d1d1f&icon_color=0066cc&text_color=6e6e73&ring_color=0066cc" />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://supplynaksoo.eegg16496.workers.dev/supply">공개한 도구 모두 보기</a>
 </p>

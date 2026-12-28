@@ -2,8 +2,6 @@
 // GitHub Actions의 기본 GITHUB_TOKEN으로 동작하며 별도 비밀값이 필요 없다.
 // 날짜는 GitHub 기여 달력 기준(UTC 일자)이다.
 
-import { SPRING, svg, text } from "./sans.mjs";
-
 async function gql(token, query, variables) {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
@@ -87,19 +85,53 @@ export function computeStats(days) {
   return { total, current, longest, firstDate, lastDate: days.length ? days[days.length - 1][0] : null };
 }
 
-// 이어지는 날이 있으면 그 숫자를, 끊겼으면 지금까지의 기여 수를 앞세운다.
-export function renderStreak(stats, mode) {
-  const W = 1000;
-  const H = 250;
-  const { total, current, longest } = stats;
-  const running = current.len >= 2;
-  const headline = running ? `${current.len}일째, 만들고 있습니다.` : `지금까지 ${total}번 기여했습니다.`;
-  const detail = running ? `지금까지 ${total}번 기여했고, 가장 길게는 ${longest.len}일 이어 갔습니다.` : `가장 길게는 ${longest.len}일 이어 갔습니다.`;
-  return svg({
-    W, H, mode, title: `${headline} ${detail}`,
-    css: `.rise { animation: rise .9s ${SPRING} backwards; }
-    @keyframes rise { from { opacity: 0; transform: translateY(30px); } }`,
-    body: `<g class="rise">${text(headline, W / 2, 134, 76, { weight: "bold" })}</g>
-  <g class="rise" style="animation-delay:.25s">${text(detail, W / 2, 202, 34, { fill: "var(--muted)" })}</g>`,
-  });
+function fmt(date) {
+  if (!date) return "";
+  const [y, m, d] = date.split("-");
+  return `${y}.${m}.${d}`;
+}
+function range(r) {
+  if (!r.len) return "-";
+  return r.start === r.end ? fmt(r.start) : `${fmt(r.start)} - ${fmt(r.end)}`;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+export function renderStreak(stats, c) {
+  const font = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif";
+  const col = (x, value, label, sub, delay) => `
+  <g transform="translate(${x}, 0)" class="fade" style="animation-delay:${delay}ms">
+    <text x="0" y="78" text-anchor="middle" class="num">${esc(value)}</text>
+    <text x="0" y="134" text-anchor="middle" class="label">${esc(label)}</text>
+    <text x="0" y="156" text-anchor="middle" class="sub">${esc(sub)}</text>
+  </g>`;
+  const totalSub = stats.firstDate ? `${fmt(stats.firstDate)} - Present` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="t d">
+  <title id="t">GitHub Streak</title>
+  <desc id="d">Total contributions ${stats.total}, current streak ${stats.current.len} days, longest streak ${stats.longest.len} days</desc>
+  <style>
+    .num { font: 700 28px ${font}; fill: ${c.text}; }
+    .cur { font: 700 28px ${font}; fill: ${c.accent}; }
+    .label { font: 600 14px ${font}; fill: ${c.text}; }
+    .curlabel { font: 700 14px ${font}; fill: ${c.accent}; }
+    .sub { font: 400 12px ${font}; fill: ${c.sub}; }
+    .fade { opacity: 0; animation: fadeIn 0.5s ease-in-out forwards; }
+    .ring { fill: none; stroke: ${c.accent}; stroke-width: 5; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; animation: none; } }
+  </style>
+  <rect x="0.5" y="0.5" rx="4.5" width="494" height="194" fill="${c.bg}" stroke="${c.border}"/>
+  <line x1="165" y1="28" x2="165" y2="167" stroke="${c.border}"/>
+  <line x1="330" y1="28" x2="330" y2="167" stroke="${c.border}"/>
+  ${col(82.5, stats.total, "Total Contributions", totalSub, 300)}
+  <g transform="translate(247.5, 0)" class="fade" style="animation-delay:500ms">
+    <circle cx="0" cy="68" r="40" class="ring"/>
+    <text x="0" y="78" text-anchor="middle" class="cur">${esc(stats.current.len)}</text>
+    <text x="0" y="134" text-anchor="middle" class="curlabel">Current Streak</text>
+    <text x="0" y="156" text-anchor="middle" class="sub">${esc(range(stats.current))}</text>
+  </g>
+  ${col(412.5, stats.longest.len, "Longest Streak", range(stats.longest), 700)}
+</svg>
+`;
 }

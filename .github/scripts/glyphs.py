@@ -1,7 +1,7 @@
 """그림에 쓰는 글자를 윤곽선으로 바꿔 glyphs.json(Jua)과 glyphs-sans.json(Pretendard)을 만든다.
 
 SVG 이미지 안에서는 웹 글꼴을 쓸 수 없어 글자를 미리 도형으로 바꿔 둔다.
-phrase.mjs, showcase.mjs, streak-card.mjs 의 문구에 새 글자를 쓰면 이 파일을 다시 실행해야 한다.
+phrase.mjs, showcase.mjs 의 문구에 새 글자를 쓰면 이 파일을 다시 실행해야 한다.
 
 준비: pip install fonttools brotli
       npm pack @fontsource/jua, npm pack pretendard 로 받은 꾸러미를 푼다. (둘 다 SIL OFL 1.1)
@@ -43,8 +43,8 @@ def hangul(*names):
     return set(re.findall(r"[가-힣 .,!?~]", "".join((here / n).read_text() for n in names)))
 
 
-save("glyphs.json", convert([TTFont(f) for f in sorted(jua.glob("*400-normal.woff2"))], hangul("phrase.mjs") | set("안녕, 세상")))
+save("glyphs.json", convert([TTFont(f) for f in sorted(jua.glob("*400-normal.woff2"))], hangul("phrase.mjs", "showcase.mjs") | set("안녕, 세상FenceDash")))
 
 latin = {chr(c) for c in range(0x20, 0x7F)}
-sans = hangul("showcase.mjs", "streak-card.mjs") | latin
+sans = hangul("showcase.mjs") | latin
 save("glyphs-sans.json", {w: convert([TTFont(pretendard / f"Pretendard-{w.title()}.woff2")], sans) for w in ("bold", "medium")})

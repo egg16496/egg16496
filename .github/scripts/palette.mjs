@@ -1,5 +1,6 @@
-// 정원과 계절 풍경의 색. 바꾸면 다음 Profile cards 실행 때 반영된다.
-// 소개 장면, 기술 아이콘, 연속 기여의 색은 sans.mjs 에 있다. 통계 카드 두 장은 README 주소의 색 값을 그와 맞춘다.
+// 프로필 그림이 함께 쓰는 색. 계절별 풍경 색과, 계절과 무관한 카드 색으로 나뉜다.
+// 바꾸면 다음 Profile cards 실행 때 반영된다. 기술 아이콘 줄은 `node .github/scripts/tech.mjs` 를 다시 실행한다.
+// 통계 카드 두 장은 README 주소의 색 값(bg_color 등)을 card 와 맞춘다.
 
 export const MODES = ["light", "dark"];
 export const SEASONS = ["spring", "summer", "autumn", "winter"];
@@ -9,6 +10,11 @@ export function seasonOf(date) {
   const month = new Date(date.getTime() + 9 * 3600e3).getUTCMonth() + 1;
   return SEASONS[Math.floor(((month + 9) % 12) / 3)];
 }
+
+export const cards = {
+  light: { bg: "#fbfaf4", border: "#d8e2d6", accent: "#2f5d50", text: "#43524b", sub: "#66756d" },
+  dark: { bg: "#14211f", border: "#2b413b", accent: "#8fc7a8", text: "#d5e0d8", sub: "#9aaba2" },
+};
 
 const base = {
   light: { title: "#2f5d50", orb: "#f6cf7d", cloud: "#ffffff", stem: "#3f7360", leaf: "#558a70", core: "#d98e3f", trunk: "#8a6a52" },
@@ -31,4 +37,4 @@ const seasons = {
   },
 };
 
-export const palette = (mode, season) => ({ ...base[mode], ...seasons[mode][season] });
+export const palette = (mode, season) => ({ ...base[mode], ...seasons[mode][season], card: cards[mode] });

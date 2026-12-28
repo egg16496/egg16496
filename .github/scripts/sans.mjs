@@ -1,12 +1,18 @@
-// 소개 장면이 함께 쓰는 색과 글자. 색과 곡률은 포트폴리오 사이트(src/style.css)의 값과 맞춘다.
+// 소개 장면이 함께 쓰는 색과 본문 글자(Pretendard). 제목은 헤더와 같은 Jua 로 scene.mjs 의 outline 을 쓴다.
 
 import { readFileSync } from "node:fs";
+import { cards } from "./palette.mjs";
 
 const glyphs = JSON.parse(readFileSync(new URL("./glyphs-sans.json", import.meta.url), "utf8"));
 
+// 카드 색은 통계·연속 기여 카드와 같고, petals 는 봄 정원의 꽃 색이다.
+const mix = (mode, extra) => {
+  const { bg, border, text, sub, accent } = cards[mode];
+  return { surface: bg, line: border, text, muted: sub, accent, ...extra };
+};
 export const tokens = {
-  light: { surface: "#f5f5f7", raised: "#ffffff", text: "#1d1d1f", muted: "#6e6e73", line: "#d2d2d7", accent: "#0066cc", soft: "#e3eefa" },
-  dark: { surface: "#161618", raised: "#232326", text: "#f5f5f7", muted: "#98989d", line: "#3a3a3d", accent: "#4da3ff", soft: "#1d3147" },
+  light: mix("light", { title: "#2f5d50", raised: "#ffffff", hill: "#edf1e4", hill2: "#e2ead9", dot: "#c3d1c3", p0: "#f2a0b2", p1: "#f7d078", p2: "#b9a0dc", p3: "#8c9fe6" }),
+  dark: mix("dark", { title: "#e8f1e6", raised: "#28403a", hill: "#192a26", hill2: "#1e322d", dot: "#48635a", p0: "#e596a8", p1: "#e8c46f", p2: "#ab97d2", p3: "#8494d6" }),
 };
 export const SPRING = "cubic-bezier(.34,1.4,.64,1)";
 export const EASE = "cubic-bezier(.4,0,.2,1)";

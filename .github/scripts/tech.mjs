@@ -3,7 +3,7 @@
 // 아이콘은 Simple Icons 9.21.0(CC0 1.0)의 24x24 도형이다. 순서를 바꾸거나 빼려면 ICONS 를 고친다.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { tokens } from "./sans.mjs";
+import { cards } from "./palette.mjs";
 
 const ICONS = {
   "C#": "M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z",
@@ -24,9 +24,9 @@ const TILE = 60;
 const W = names.length * CELL;
 
 mkdirSync(new URL("../../assets/", import.meta.url), { recursive: true });
-for (const [mode, c] of Object.entries(tokens)) {
+for (const [mode, c] of Object.entries(cards)) {
   const tiles = Object.values(ICONS).map((d, i) =>
-    `<g transform="translate(${i * CELL + (CELL - TILE) / 2} 1)"><rect width="${TILE}" height="${TILE}" rx="16" fill="${c.surface}"/><path transform="translate(15 15) scale(1.25)" d="${d}" fill="${c.text}"/></g>`);
+    `<g transform="translate(${i * CELL + (CELL - TILE) / 2} 1)"><rect width="${TILE}" height="${TILE}" rx="16" fill="${c.bg}" stroke="${c.border}" stroke-width="1.5"/><path transform="translate(15 15) scale(1.25)" d="${d}" fill="${c.accent}"/></g>`);
   writeFileSync(new URL(`../../assets/tech-${mode}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 62" width="${W}" height="62" role="img" aria-labelledby="t">
   <title id="t">${names.join(", ")}</title>
   ${tiles.join("\n  ")}
