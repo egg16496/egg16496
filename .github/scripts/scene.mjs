@@ -20,7 +20,7 @@ export function random(seed) {
 export function outline(text, centerX, baseline, size) {
   const s = size / 100;
   const chars = [...text].map((ch) => {
-    if (!glyphs[ch]) throw new Error(`glyphs.json 에 '${ch}' 글자가 없습니다. glyphs.py 를 다시 실행하세요.`);
+    if (!glyphs[ch]) throw new Error(`glyphs.json 에 '${ch}' 글자가 없습니다. build-showcase.sh 를 실행하세요.`);
     return glyphs[ch];
   });
   const width = chars.reduce((w, [advance]) => w + advance * s, 0);

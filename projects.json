@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fencedash",
+    "name": "FenceDash",
+    "line": "필요할 때만 불러내는 바탕화면 정리 상자",
+    "platform": "Windows 11",
+    "tech": ["C#", "WPF", "WebView2"],
+    "download": "https://supplynaksoo.eegg16496.workers.dev/supply/products/p016",
+    "scene": "spring",
+    "items": ["프로그램", "폴더", "파일", "웹사이트"]
+  },
+  {
+    "id": "pokemon-champions-helper",
+    "name": "포켓몬 챔피언스 도우미",
+    "line": "게임 위 작은 창이 데미지와 순서를 계산합니다",
+    "platform": "Android 태블릿",
+    "tech": ["TypeScript", "Java"],
+    "download": "https://supplynaksoo.eegg16496.workers.dev/supply/products/p035",
+    "scene": "morph",
+    "items": ["데미지", "순서"]
+  },
+  {
+    "id": "chagok",
+    "name": "차곡",
+    "line": "공부하면서 쌓인 것들을 모아 두는 학습 노트",
+    "platform": "Windows 11",
+    "tech": ["TypeScript", "Preact", "WPF", "Firebase"],
+    "download": "https://supplynaksoo.eegg16496.workers.dev/supply/products/p014",
+    "scene": "spread",
+    "items": ["학습 자료", "진도", "틀린 문제", "개념 정리"]
+  }
+]
