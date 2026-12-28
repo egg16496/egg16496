@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="t d">
   <title id="t">GitHub Streak</title>
-  <desc id="d">Total contributions 766, current streak 35 days, longest streak 35 days</desc>
+  <desc id="d">Total contributions 767, current streak 35 days, longest streak 35 days</desc>
   <style>
     .num { font: 700 28px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #43524b; }
     .cur { font: 700 28px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #2f5d50; }
@@ -17,7 +17,7 @@
   <line x1="330" y1="28" x2="330" y2="167" stroke="#d8e2d6"/>
   
   <g transform="translate(82.5, 0)" class="fade" style="animation-delay:300ms">
-    <text x="0" y="78" text-anchor="middle" class="num">766</text>
+    <text x="0" y="78" text-anchor="middle" class="num">767</text>
     <text x="0" y="134" text-anchor="middle" class="label">Total Contributions</text>
     <text x="0" y="156" text-anchor="middle" class="sub">2020.06.20 - Present</text>
   </g>
