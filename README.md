@@ -1,10 +1,13 @@
-### 안녕, 세상
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
+    <img width="100%" alt="안녕, 세상" src="assets/header-light.svg" />
+  </picture>
+</p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=300&section=header&text=Hello%20World!&decs=그대의%20코드는%20그대의%20지식보다%20더%20많은%20지혜를%20품고%20있다.&fontSize=95&animation=twinkling" />
-</p>
-<p align="center">
-  반갑습니다.
+  반갑습니다.<br />
+  그대의 코드는 그대의 지식보다 더 많은 지혜를 품고 있다.
 </p>
 
 <p align="center">
@@ -12,9 +15,27 @@
 </p>
 
 <p align="center">
-  <img height="170" alt="GitHub Stats" src="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200" />
-  <img height="170" alt="Top Langs" src="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/egg16496/egg16496/output/garden-dark.svg" />
+    <img width="100%" alt="기여 정원" src="https://raw.githubusercontent.com/egg16496/egg16496/output/garden-light.svg" />
+  </picture>
+  <br />
+  <sub>기여한 날마다 꽃이 한 송이씩 핍니다.</sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200&bg_color=14211f&border_color=2b413b&title_color=8fc7a8&icon_color=8fc7a8&text_color=d5e0d8" />
+    <img height="170" alt="GitHub Stats" src="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200&bg_color=fbfaf4&border_color=d8e2d6&title_color=2f5d50&icon_color=2f5d50&text_color=43524b" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200&bg_color=14211f&border_color=2b413b&title_color=8fc7a8&icon_color=8fc7a8&text_color=d5e0d8" />
+    <img height="170" alt="Top Langs" src="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200&bg_color=fbfaf4&border_color=d8e2d6&title_color=2f5d50&icon_color=2f5d50&text_color=43524b" />
+  </picture>
 </p>
 <p align="center">
-  <img height="170" alt="GitHub Streak" src="https://raw.githubusercontent.com/egg16496/egg16496/output/streak.svg" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/egg16496/egg16496/output/streak-dark.svg" />
+    <img height="170" alt="GitHub Streak" src="https://raw.githubusercontent.com/egg16496/egg16496/output/streak.svg" />
+  </picture>
 </p>

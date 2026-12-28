@@ -1,7 +1,8 @@
 name: Profile cards
 
-# 연속 기여 카드(streak.svg)를 만들어 output 브랜치에 올린다.
-# README는 raw.githubusercontent.com/egg16496/egg16496/output/streak.svg 를 불러온다.
+# 연속 기여 카드와 기여 정원(라이트·다크)을 만들어 output 브랜치에 올린다.
+# README는 raw.githubusercontent.com/egg16496/egg16496/output/ 의 SVG를 불러온다.
+# PR에서는 만들기만 하고 올리지 않는다. 결과는 실행 화면의 profile-cards 파일로 볼 수 있다.
 on:
   schedule:
     - cron: "17 15 * * *" # 매일 00:17 (KST)
@@ -10,13 +11,17 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/profile-cards.yml"
-      - ".github/scripts/streak-card.mjs"
+      - ".github/scripts/**"
+  pull_request:
+    paths:
+      - ".github/workflows/profile-cards.yml"
+      - ".github/scripts/**"
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-cards
+  group: profile-cards-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
   cancel-in-progress: false
 
 jobs:
@@ -25,13 +30,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build streak card
+      - name: Build cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LOGIN: ${{ github.repository_owner }}
-        run: node .github/scripts/streak-card.mjs "$RUNNER_TEMP/cards/streak.svg"
+        run: node .github/scripts/streak-card.mjs "$RUNNER_TEMP/cards"
+
+      - name: Keep preview for pull request
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-cards
+          path: ${{ runner.temp }}/cards
+          retention-days: 7
 
       - name: Publish to output branch
+        if: github.event_name != 'pull_request'
         env:
           CARDS: ${{ runner.temp }}/cards
         run: |
