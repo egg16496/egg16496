@@ -27,7 +27,7 @@ for (const mode of MODES) {
     [`header-${mode}.svg`]: renderHeader(mode, season, p),
     [`phrase-${mode}.svg`]: renderPhrase(season, p),
     [`garden-${mode}.svg`]: renderGarden(days, mode, season, p),
-    [mode === "light" ? "streak.svg" : "streak-dark.svg"]: renderStreak(stats, p.card),
+    [mode === "light" ? "streak.svg" : "streak-dark.svg"]: renderStreak(stats, mode),
   };
   for (const [name, svg] of Object.entries(files)) writeFileSync(join(outDir, name), svg);
   console.log(`saved ${Object.keys(files).join(", ")}`);
