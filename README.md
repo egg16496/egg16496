@@ -1,10 +1,10 @@
-### Hi
+### 안녕, 세상
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=300&section=header&text=Hello%20World!&decs=그대의%20코드는%20그대의%20지식보다%20더%20많은%20지혜를%20품고%20있다.&fontSize=95&animation=twinkling" />
 </p>
 <p align="center">
-안녕하세요.
+  반갑습니다.
 </p>
 
 <p align="center">
