@@ -1,14 +1,17 @@
-// 연속 기여(streak) 카드 SVG를 만든다.
-// 사용: GITHUB_TOKEN=... LOGIN=egg16496 node .github/scripts/streak-card.mjs out/streak.svg
+// 연속 기여(streak) 카드와 기여 정원 SVG를 라이트·다크 한 벌씩 만든다.
+// 사용: GITHUB_TOKEN=... LOGIN=egg16496 node .github/scripts/streak-card.mjs out/
+// 결과: streak.svg, streak-dark.svg, garden-light.svg, garden-dark.svg
 // GitHub Actions의 기본 GITHUB_TOKEN으로 동작하며 별도 비밀값이 필요 없다.
 // 날짜는 GitHub 기여 달력 기준(UTC 일자)이다.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { join } from "node:path";
+import { palettes } from "./palette.mjs";
+import { renderGarden } from "./garden.mjs";
 
 const token = process.env.GITHUB_TOKEN;
 const login = process.env.LOGIN;
-const outPath = process.argv[2] || "dist/streak.svg";
+const outDir = process.argv[2] || "dist";
 
 async function gql(query, variables) {
   const res = await fetch("https://api.github.com/graphql", {
@@ -106,9 +109,7 @@ function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// github-readme-stats 기본 테마와 색을 맞춘다.
-export function renderSvg(stats) {
-  const c = { bg: "#fffefe", border: "#e4e2e2", accent: "#2f80ed", text: "#434d58", sub: "#7a828e" };
+export function renderSvg(stats, c) {
   const font = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif";
   const col = (x, value, label, sub, delay) => `
   <g transform="translate(${x}, 0)" class="fade" style="animation-delay:${delay}ms">
@@ -129,6 +130,7 @@ export function renderSvg(stats) {
     .fade { opacity: 0; animation: fadeIn 0.5s ease-in-out forwards; }
     .ring { fill: none; stroke: ${c.accent}; stroke-width: 5; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; animation: none; } }
   </style>
   <rect x="0.5" y="0.5" rx="4.5" width="494" height="194" fill="${c.bg}" stroke="${c.border}"/>
   <line x1="165" y1="28" x2="165" y2="167" stroke="${c.border}"/>
@@ -153,7 +155,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const { days, restricted } = await fetchDays();
   const stats = computeStats(days);
   console.log(JSON.stringify({ days: days.length, restricted, total: stats.total, current: stats.current, longest: stats.longest }));
-  mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, renderSvg(stats));
-  console.log(`saved ${outPath}`);
+  const { light, dark } = palettes;
+  const files = {
+    "streak.svg": renderSvg(stats, light.card),
+    "streak-dark.svg": renderSvg(stats, dark.card),
+    "garden-light.svg": renderGarden(days, light, false),
+    "garden-dark.svg": renderGarden(days, dark, true),
+  };
+  mkdirSync(outDir, { recursive: true });
+  for (const [name, svg] of Object.entries(files)) writeFileSync(join(outDir, name), svg);
+  console.log(`saved ${Object.keys(files).join(", ")} to ${outDir}`);
 }
