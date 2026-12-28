@@ -17,7 +17,7 @@
     "tech": ["TypeScript", "Java"],
     "download": "https://supplynaksoo.eegg16496.workers.dev/supply/products/p035",
     "scene": "morph",
-    "items": ["피해량", "순서"]
+    "items": ["데미지", "순서"]
   },
   {
     "id": "chagok",
