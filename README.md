@@ -8,4 +8,4 @@
 </p>
 
 
-![Top Langs](https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact)
+![Top Langs](https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200)
