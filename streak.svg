@@ -1,22 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="t d">
   <title id="t">GitHub Streak</title>
-  <desc id="d">Total contributions 50, current streak 1 days, longest streak 2 days</desc>
+  <desc id="d">Total contributions 54, current streak 1 days, longest streak 2 days</desc>
   <style>
-    .num { font: 700 28px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #434d58; }
-    .cur { font: 700 28px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #2f80ed; }
-    .label { font: 600 14px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #434d58; }
-    .curlabel { font: 700 14px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #2f80ed; }
-    .sub { font: 400 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #7a828e; }
+    .num { font: 700 28px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #43524b; }
+    .cur { font: 700 28px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #2f5d50; }
+    .label { font: 600 14px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #43524b; }
+    .curlabel { font: 700 14px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #2f5d50; }
+    .sub { font: 400 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #66756d; }
     .fade { opacity: 0; animation: fadeIn 0.5s ease-in-out forwards; }
-    .ring { fill: none; stroke: #2f80ed; stroke-width: 5; }
+    .ring { fill: none; stroke: #2f5d50; stroke-width: 5; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; animation: none; } }
   </style>
-  <rect x="0.5" y="0.5" rx="4.5" width="494" height="194" fill="#fffefe" stroke="#e4e2e2"/>
-  <line x1="165" y1="28" x2="165" y2="167" stroke="#e4e2e2"/>
-  <line x1="330" y1="28" x2="330" y2="167" stroke="#e4e2e2"/>
+  <rect x="0.5" y="0.5" rx="4.5" width="494" height="194" fill="#fbfaf4" stroke="#d8e2d6"/>
+  <line x1="165" y1="28" x2="165" y2="167" stroke="#d8e2d6"/>
+  <line x1="330" y1="28" x2="330" y2="167" stroke="#d8e2d6"/>
   
   <g transform="translate(82.5, 0)" class="fade" style="animation-delay:300ms">
-    <text x="0" y="78" text-anchor="middle" class="num">50</text>
+    <text x="0" y="78" text-anchor="middle" class="num">54</text>
     <text x="0" y="134" text-anchor="middle" class="label">Total Contributions</text>
     <text x="0" y="156" text-anchor="middle" class="sub">2020.06.20 - Present</text>
   </g>
