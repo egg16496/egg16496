@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="t d">
   <title id="t">GitHub Streak</title>
-  <desc id="d">Total contributions 54, current streak 1 days, longest streak 2 days</desc>
+  <desc id="d">Total contributions 765, current streak 35 days, longest streak 35 days</desc>
   <style>
     .num { font: 700 28px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #d5e0d8; }
     .cur { font: 700 28px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #8fc7a8; }
@@ -17,20 +17,20 @@
   <line x1="330" y1="28" x2="330" y2="167" stroke="#2b413b"/>
   
   <g transform="translate(82.5, 0)" class="fade" style="animation-delay:300ms">
-    <text x="0" y="78" text-anchor="middle" class="num">54</text>
+    <text x="0" y="78" text-anchor="middle" class="num">765</text>
     <text x="0" y="134" text-anchor="middle" class="label">Total Contributions</text>
     <text x="0" y="156" text-anchor="middle" class="sub">2020.06.20 - Present</text>
   </g>
   <g transform="translate(247.5, 0)" class="fade" style="animation-delay:500ms">
     <circle cx="0" cy="68" r="40" class="ring"/>
-    <text x="0" y="78" text-anchor="middle" class="cur">1</text>
+    <text x="0" y="78" text-anchor="middle" class="cur">35</text>
     <text x="0" y="134" text-anchor="middle" class="curlabel">Current Streak</text>
-    <text x="0" y="156" text-anchor="middle" class="sub">2026.12.28</text>
+    <text x="0" y="156" text-anchor="middle" class="sub">2026.11.24 - 2026.12.28</text>
   </g>
   
   <g transform="translate(412.5, 0)" class="fade" style="animation-delay:700ms">
-    <text x="0" y="78" text-anchor="middle" class="num">2</text>
+    <text x="0" y="78" text-anchor="middle" class="num">35</text>
     <text x="0" y="134" text-anchor="middle" class="label">Longest Streak</text>
-    <text x="0" y="156" text-anchor="middle" class="sub">2022.03.25 - 2022.03.26</text>
+    <text x="0" y="156" text-anchor="middle" class="sub">2026.11.24 - 2026.12.28</text>
   </g>
 </svg>
