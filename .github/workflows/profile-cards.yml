@@ -7,7 +7,10 @@ on:
     - cron: "17 15 * * *" # 매일 00:17 (KST)
   workflow_dispatch:
   push:
-    branches: [work/profile-cards]
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-cards.yml"
+      - ".github/scripts/streak-card.mjs"
 
 permissions:
   contents: write
