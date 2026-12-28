@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img height="170" alt="GitHub Stats" src="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&cache_seconds=259200" />
+  <img height="170" alt="GitHub Stats" src="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200" />
   <img height="170" alt="Top Langs" src="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200" />
 </p>
 <p align="center">
