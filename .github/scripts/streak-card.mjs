@@ -1,19 +1,8 @@
-// 연속 기여(streak) 카드와 기여 정원 SVG를 라이트·다크 한 벌씩 만든다.
-// 사용: GITHUB_TOKEN=... LOGIN=egg16496 node .github/scripts/streak-card.mjs out/
-// 결과: streak.svg, streak-dark.svg, garden-light.svg, garden-dark.svg
+// 기여 기록을 모으고 연속 기여(streak) 카드를 그린다. build-cards.mjs 가 부른다.
 // GitHub Actions의 기본 GITHUB_TOKEN으로 동작하며 별도 비밀값이 필요 없다.
 // 날짜는 GitHub 기여 달력 기준(UTC 일자)이다.
 
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { palettes } from "./palette.mjs";
-import { renderGarden } from "./garden.mjs";
-
-const token = process.env.GITHUB_TOKEN;
-const login = process.env.LOGIN;
-const outDir = process.argv[2] || "dist";
-
-async function gql(query, variables) {
+async function gql(token, query, variables) {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json" },
@@ -37,9 +26,9 @@ const YEAR_QUERY = `query($login: String!, $from: DateTime!, $to: DateTime!) {
 }`;
 
 // 가입 연도부터 올해까지 1년 단위로 일별 기여 수를 모은다.
-async function fetchDays() {
+export async function fetchDays(token, login) {
   const now = new Date();
-  const first = await gql(YEAR_QUERY, {
+  const first = await gql(token, YEAR_QUERY, {
     login,
     from: new Date(Date.UTC(now.getUTCFullYear(), 0, 1)).toISOString(),
     to: now.toISOString(),
@@ -48,7 +37,7 @@ async function fetchDays() {
   const startYear = new Date(first.user.createdAt).getUTCFullYear();
   const collections = [first.user.contributionsCollection];
   for (let y = now.getUTCFullYear() - 1; y >= startYear; y--) {
-    const d = await gql(YEAR_QUERY, {
+    const d = await gql(token, YEAR_QUERY, {
       login,
       from: new Date(Date.UTC(y, 0, 1)).toISOString(),
       to: new Date(Date.UTC(y, 11, 31, 23, 59, 59)).toISOString(),
@@ -109,7 +98,7 @@ function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function renderSvg(stats, c) {
+export function renderStreak(stats, c) {
   const font = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif";
   const col = (x, value, label, sub, delay) => `
   <g transform="translate(${x}, 0)" class="fade" style="animation-delay:${delay}ms">
@@ -145,24 +134,4 @@ export function renderSvg(stats, c) {
   ${col(412.5, stats.longest.len, "Longest Streak", range(stats.longest), 700)}
 </svg>
 `;
-}
-
-if (import.meta.url === `file://${process.argv[1]}`) {
-  if (!token || !login) {
-    console.error("GITHUB_TOKEN 과 LOGIN 환경 변수가 필요합니다.");
-    process.exit(1);
-  }
-  const { days, restricted } = await fetchDays();
-  const stats = computeStats(days);
-  console.log(JSON.stringify({ days: days.length, restricted, total: stats.total, current: stats.current, longest: stats.longest }));
-  const { light, dark } = palettes;
-  const files = {
-    "streak.svg": renderSvg(stats, light.card),
-    "streak-dark.svg": renderSvg(stats, dark.card),
-    "garden-light.svg": renderGarden(days, light, false),
-    "garden-dark.svg": renderGarden(days, dark, true),
-  };
-  mkdirSync(outDir, { recursive: true });
-  for (const [name, svg] of Object.entries(files)) writeFileSync(join(outDir, name), svg);
-  console.log(`saved ${Object.keys(files).join(", ")} to ${outDir}`);
 }
