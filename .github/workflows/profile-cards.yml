@@ -1,0 +1,53 @@
+name: Profile cards
+
+# 연속 기여 카드(streak.svg)를 만들어 output 브랜치에 올린다.
+# README는 raw.githubusercontent.com/egg16496/egg16496/output/streak.svg 를 불러온다.
+on:
+  schedule:
+    - cron: "17 15 * * *" # 매일 00:17 (KST)
+  workflow_dispatch:
+  push:
+    branches: [work/profile-cards]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build streak card
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ github.repository_owner }}
+        run: node .github/scripts/streak-card.mjs "$RUNNER_TEMP/cards/streak.svg"
+
+      - name: Publish to output branch
+        env:
+          CARDS: ${{ runner.temp }}/cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin output >/dev/null; then
+            git fetch --depth 1 origin output
+            git worktree add "$RUNNER_TEMP/out" FETCH_HEAD
+            git -C "$RUNNER_TEMP/out" switch -C output
+          else
+            git worktree add --detach "$RUNNER_TEMP/out"
+            git -C "$RUNNER_TEMP/out" switch --orphan output
+          fi
+          cp "$CARDS"/*.svg "$RUNNER_TEMP/out/"
+          cd "$RUNNER_TEMP/out"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Update profile cards"
+            git push origin output
+          fi
