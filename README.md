@@ -104,6 +104,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200&bg_color=14211f&border_color=2b413b&title_color=8fc7a8&icon_color=8fc7a8&text_color=d5e0d8" />
     <img height="170" alt="GitHub Stats" src="https://github-readme-stats-egg16496.vercel.app/api?username=egg16496&show_icons=true&count_private=true&cache_seconds=259200&bg_color=fbfaf4&border_color=d8e2d6&title_color=2f5d50&icon_color=2f5d50&text_color=43524b" />
   </picture>
+  
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200&bg_color=14211f&border_color=2b413b&title_color=8fc7a8&icon_color=8fc7a8&text_color=d5e0d8" />
     <img height="170" alt="Top Langs" src="https://github-readme-stats-egg16496.vercel.app/api/top-langs?username=egg16496&layout=compact&cache_seconds=259200&bg_color=fbfaf4&border_color=d8e2d6&title_color=2f5d50&icon_color=2f5d50&text_color=43524b" />
