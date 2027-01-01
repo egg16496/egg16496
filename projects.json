@@ -10,14 +10,14 @@
     "items": ["프로그램", "폴더", "파일", "웹사이트"]
   },
   {
-    "id": "pokemon-champions-helper",
-    "name": "포켓몬 챔피언스 도우미",
-    "line": "게임 위 작은 창이 데미지와 순서를 계산합니다",
-    "platform": "Android 태블릿",
-    "tech": ["TypeScript", "Java"],
-    "download": "https://supplynaksoo.eegg16496.workers.dev/supply/products/p035",
-    "scene": "morph",
-    "items": ["데미지", "순서"]
+    "id": "formatforge",
+    "name": "FormatForge",
+    "line": "이미지와 텍스트의 자잘한 손질을 한 번에",
+    "platform": "Windows 11",
+    "tech": ["Python", "PySide6", "Pillow"],
+    "download": "https://supplynaksoo.eegg16496.workers.dev/supply/products/p008",
+    "scene": "refine",
+    "items": ["회의 메모", "IMG_0412.png", "꽃밭_01.png"]
   },
   {
     "id": "chagok",

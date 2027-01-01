@@ -1,4 +1,4 @@
-// 소개 구역의 그림. 프로젝트 장면 틀 세 가지(spring, morph, spread), 디자인 원칙, 구역을 잇는 새싹이다.
+// 소개 구역의 그림. 프로젝트 장면 틀 네 가지(spring, morph, spread, refine), 디자인 원칙, 구역을 잇는 새싹이다.
 // 프로젝트 내용은 여기가 아니라 저장소 맨 위의 projects.json 에서 고친다.
 // 짧게 움직이고 오래 쉬며, 움직임을 줄인 환경에서는 다 펼쳐진 모습으로 멈춘다.
 
@@ -142,6 +142,40 @@ function spread(project, mode) {
   });
 }
 
+// 왼쪽 원본이 오른쪽에서 손질한 결과로 나온다. 첫 줄은 여백을 잘라 낸 그림이다.
+// items: 기호를 지울 글, 바꾸기 전 이름, 바꾼 뒤 이름 3개.
+function refine(project, mode) {
+  const H = 690;
+  const [memo, before, after] = project.items;
+  const from = 334;
+  const to = 666;
+  const word = (value, x) => label(value, x, 57, 29, 228);
+  const photo = (x, scale, id) => `<g transform="translate(${x} 46) scale(${scale})"><clipPath id="${id}"><rect x="-46" y="-34" width="92" height="68" rx="9"/></clipPath><g clip-path="url(#${id})"><rect x="-46" y="-34" width="92" height="68" fill="var(--p3)" opacity=".45"/><circle cx="22" cy="-12" r="9" fill="var(--p1)"/><path d="M-46 22L-18-8 6 18 20 6 46 28V34H-46z" fill="var(--accent)" opacity=".8"/></g></g>`;
+  const size = fit(29, measure(`**${memo}**`, 29), 228);
+  const side = (measure(memo, size) + measure("**", size)) / 2 + 2;
+  const mark = (x) => text("**", x, 57, size, { fill: "var(--p0)" });
+  const rows = [
+    [`<rect x="${from - 62}" y="8" width="124" height="76" rx="10" fill="${mode === "dark" ? "var(--text)" : "var(--raised)"}" stroke="var(--line)" stroke-width="2"/>${photo(from, 0.55, "raw")}`, photo(to, 1.1, "cut")],
+    [`${mark(from - side)}${text(memo, from, 57, size)}${mark(from + side)}`, text(memo, to, 57, size)],
+    [word(before, from), word(after, to)],
+  ];
+  const row = ([left, right], i) => `<g transform="translate(0 ${250 + i * 104})"><rect x="204" width="260" height="92" rx="18" fill="var(--surface)"/><rect x="536" width="260" height="92" rx="18" fill="var(--surface)"/>${left}
+    <g class="o go" style="animation-delay:${i * 0.5}s"><circle cx="500" cy="46" r="20" fill="var(--accent)"/><path d="M491 46h17M501 38.5l7.5 7.5-7.5 7.5" fill="none" stroke="var(--raised)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="out" style="animation-delay:${i * 0.5}s">${right}</g></g>`;
+  return svg({
+    W, H, mode, title: `${project.name}. ${project.line}. 그림의 여백을 잘라 내고, ${memo}에서 기호를 지우고, ${before}를 ${after}로 바꿉니다.`,
+    css: `.out { animation: out 10s infinite backwards; }
+    .go { animation: go 10s infinite backwards; }
+    @keyframes out { 0%, 9% { opacity: 0; transform: translateX(-56px); animation-timing-function: ${SPRING}; } 16%, 82% { opacity: 1; transform: none; animation-timing-function: ${EASE}; } 87%, 100% { opacity: 0; transform: none; } }
+    @keyframes go { 0%, 5% { transform: none; } 8% { transform: scale(.86); } 12%, 100% { transform: none; } }`,
+    body: `${panel(H)}
+  ${heading(project.name, project.line)}
+  <rect x="180" y="226" width="640" height="348" rx="30" fill="var(--raised)"/>
+  ${rows.map(row).join("\n  ")}
+  ${principle("변환", "손질한 것은 따로, 원본은 그대로 둡니다", 642)}`,
+  });
+}
+
 export function principles(mode) {
   const H = 780;
   const tile = (x, y, line, art) => `<g transform="translate(${x} ${y})"><rect width="424" height="330" rx="28" fill="var(--raised)"/>${art}${text(line, 212, 284, 35, bold)}</g>`;
@@ -178,4 +212,5 @@ export const scenes = {
   spring: { render: spring, min: 1, max: 4 },
   morph: { render: morph, min: 2, max: 2 },
   spread: { render: spread, min: 2, max: 4 },
+  refine: { render: refine, min: 3, max: 3 },
 };

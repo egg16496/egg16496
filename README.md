@@ -48,14 +48,14 @@
 </p>
 
 <p align="center">
-  <a href="https://supplynaksoo.eegg16496.workers.dev/supply/products/p035">
+  <a href="https://supplynaksoo.eegg16496.workers.dev/supply/products/p008">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/projects/pokemon-champions-helper-dark.svg" />
-      <img width="100%" alt="포켓몬 챔피언스 도우미. 게임 위 작은 창이 데미지와 순서를 계산합니다" src="assets/projects/pokemon-champions-helper-light.svg" />
+      <source media="(prefers-color-scheme: dark)" srcset="assets/projects/formatforge-dark.svg" />
+      <img width="100%" alt="FormatForge. 이미지와 텍스트의 자잘한 손질을 한 번에" src="assets/projects/formatforge-light.svg" />
     </picture>
   </a>
   <br />
-  <sub>Android 태블릿 · TypeScript, Java<br /><a href="https://supplynaksoo.eegg16496.workers.dev/supply/products/p035">다운로드</a></sub>
+  <sub>Windows 11 · Python, PySide6, Pillow<br /><a href="https://supplynaksoo.eegg16496.workers.dev/supply/products/p008">다운로드</a></sub>
 </p>
 
 <p align="center">
